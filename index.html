@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Watchlist Research</title>
+<meta name="description" content="Two-agent research notes on an India and US stock watchlist: momentum and growth scores, technicals, sector strength and sources.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7f9;--surface:#fff;--surface-2:#f1f3f6;--border:#e3e6eb;--text:#0f172a;--muted:#5b6474;--faint:#8a93a3;
+  --accent:#1d4ed8;--accent-soft:#e8efff;
+  --strong:#0f7a4f;--strong-bg:#e3f5ec;--pos:#2d6f1c;--pos-bg:#ecf6e5;--neu:#7a5f00;--neu-bg:#fbf3d6;--weak:#9a4508;--weak-bg:#fdeedd;--avoid:#b42318;--avoid-bg:#fde7e5;
+  --split:#6d4bd1;--split-bg:#efeafd;
+  --radius:14px;--shadow:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1120;--surface:#131b2e;--surface-2:#1a2337;--border:#26314a;--text:#e6eaf2;--muted:#a3adc2;--faint:#7a859c;
+  --accent:#6c9bff;--accent-soft:#1c2a4d;
+  --strong:#4ade9a;--strong-bg:#11301f;--pos:#93d26b;--pos-bg:#1c2e14;--neu:#f3c94a;--neu-bg:#332a0d;--weak:#f6a052;--weak-bg:#3a230e;--avoid:#ff7b72;--avoid-bg:#3b1414;
+  --split:#b49cff;--split-bg:#261d47;--shadow:none;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.brand .logo{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:0}
+nav.tabs{margin-left:auto;display:flex;gap:4px}
+nav.tabs a{padding:7px 12px;border-radius:999px;color:var(--muted);font-weight:600;font-size:14px}
+nav.tabs a.on{background:var(--accent-soft);color:var(--accent)}
+nav.tabs a:hover{text-decoration:none;color:var(--text)}
+@media (max-width:640px){
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:var(--surface);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:30}
+  nav.tabs a{flex:1;text-align:center;padding:9px 4px}
+}
+h1{font-size:26px;line-height:1.2;margin:22px 0 6px;letter-spacing:-.02em}
+h2{font-size:18px;margin:26px 0 10px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 16px;max-width:680px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:16px}
+.grid{display:grid;gap:12px}
+.stats{grid-template-columns:repeat(4,1fr)}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:14px 16px}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 12px}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.search{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 14px}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search input{border:0;outline:0;background:none;color:var(--text);font:inherit;width:100%}
+select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.chip .n{font-weight:500;margin-left:4px}
+.list{overflow:hidden}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--border);color:var(--text)}
+.row:first-child{border-top:0}
+.row:hover{background:var(--surface-2);text-decoration:none}
+.row .nm{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.row .bars{display:flex;flex-direction:column;gap:5px;width:132px}
+@media (max-width:520px){.row{grid-template-columns:48px 1fr}.row .bars{grid-column:2;width:100%;flex-direction:row}}
+.mini{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);flex:1}
+.mini i{font-style:normal;width:12px}
+.track{flex:1;height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;border:1px solid var(--border)}
+.track>div{height:100%;border-radius:99px}
+.ring{position:relative;width:48px;height:48px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;letter-spacing:-.02em}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+.v-Strong{background:var(--strong-bg);color:var(--strong);border-color:transparent}
+.v-Positive{background:var(--pos-bg);color:var(--pos);border-color:transparent}
+.v-Neutral{background:var(--neu-bg);color:var(--neu);border-color:transparent}
+.v-Weak{background:var(--weak-bg);color:var(--weak);border-color:transparent}
+.v-Avoid{background:var(--avoid-bg);color:var(--avoid);border-color:transparent}
+.v-Split{background:var(--split-bg);color:var(--split);border-color:transparent}
+.st2{color:var(--strong)}.st4{color:var(--avoid)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+/* detail */
+.crumbs{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px}
+.crumbs .pn{display:flex;gap:8px}
+.pill{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--text)}
+.pill:hover{text-decoration:none;background:var(--surface-2)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:12px}
+.hero h1{margin:0}
+.hero .meta{color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:14px}
+.big .ring{width:84px;height:84px}
+.big .ring b{font-size:24px}
+.verdict{margin-top:14px;padding:14px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
+.verdict p{margin:0}
+.two{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.agent .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.agent .who{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.agent .score{font-size:30px;font-weight:750;letter-spacing:-.03em;line-height:1}
+.agent .score small{font-size:13px;color:var(--muted);font-weight:500}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:10px 0 4px;padding:10px 12px;background:var(--surface-2);border-radius:10px}
+.kv dt{color:var(--muted);white-space:nowrap}
+.kv dd{margin:0}
+ul.pts{margin:8px 0 0;padding-left:18px}
+ul.pts li{margin:6px 0}
+ul.risk li::marker{color:var(--avoid)}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-top:14px}
+.metrics{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media (max-width:640px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.metric{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.metric span{display:block;font-size:12px;color:var(--muted)}
+.metric b{font-size:15px}
+.prose{font-size:14px;color:var(--text)}
+.muted{color:var(--muted)}
+.src{font-size:13px;word-break:break-word}
+.src li{margin:4px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--accent);list-style:none}
+details summary::-webkit-details-marker{display:none}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;text-align:left;border-top:1px solid var(--border);white-space:nowrap}
+th{color:var(--muted);font-weight:650;font-size:12px;border-top:0;position:sticky;top:0;background:var(--surface)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.pos{color:var(--strong)}.neg{color:var(--avoid)}
+footer{color:var(--muted);font-size:12.5px;margin:36px 0 20px;border-top:1px solid var(--border);padding-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);align-items:center}
+.callout{border-left:3px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:14px}
+#app:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media (max-width:640px){.search input,select{font-size:16px}.chip,.seg button,.pill{min-height:36px}}
+.agent .badge{white-space:normal;text-align:left}
+td.first{white-space:normal;min-width:130px;position:sticky;left:0;background:var(--surface);z-index:1}
+@media (max-width:640px){.hide-sm{display:none}}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+@media (max-width:640px){.glance{grid-template-columns:1fr}}
+.glance .metric b{font-size:14px;font-weight:600}
+.more{border:0;background:none;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0;font-size:14px}
+[id]{scroll-margin-top:72px}
+th:first-child{position:sticky;left:0;z-index:2}
+.gl dt{font-weight:700;margin-top:12px}.gl dd{margin:2px 0 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/"><span class="logo"><svg width="16" height="16" viewBox="0 0 32 32"><path d="M5 23l7-7 5 5 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span>Watchlist Research<small id="asof"></small></span></a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#/" data-t="list">Watchlist</a>
+    <a href="#/sectors" data-t="sectors">Sectors</a>
+    <a href="#/method" data-t="method">Method</a>
+  </nav>
+</div></header>
+<main class="wrap" id="app" tabindex="-1"><noscript><p>This page needs JavaScript to show the watchlist.</p></noscript></main>
+<div class="wrap"><footer>Personal research notes, shared for learning. Not investment advice, not a recommendation to buy or sell any security. Scores and levels are a snapshot and go stale quickly; check current prices, filings and news yourself. Third-party facts are summarised with links to their public sources.</footer></div>
+<script src="data.js?v=20261214c"></script>
+<script>
+(function(){
+const D=window.WL||{stocks:[]}, $=s=>document.querySelector(s), app=$('#app');
+const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+const S=(D.stocks||[]).filter(s=>s&&s.sym&&s.name).map(s=>Object.assign({},s,{
+  combined:num(s.combined),A:num(s.A),B:num(s.B),view:s.view||'Neutral',
+  A_reasons:s.A_reasons||[],A_risks:s.A_risks||[],B_reasons:s.B_reasons||[],B_risks:s.B_risks||[],
+  review:s.review||[],sources:s.sources||[],pulse:s.pulse||{},A_levels:s.A_levels||{},B_levels:s.B_levels||{}}));
+D.sectors_in=D.sectors_in||[];D.sectors_us=D.sectors_us||[];
+const fmtN=n=>n%1?n.toFixed(1):String(n);
+$('#asof').textContent=D.as_of?'Updated '+D.as_of:'';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vkey=v=>/^Split/.test(v)?'Split':v;
+const col=n=>n>=70?'var(--strong)':n>=58?'var(--pos)':n>=45?'var(--neu)':n>=35?'var(--weak)':'var(--avoid)';
+const ring=(n,size)=>{size=size||48;const r=size/2-5,c=2*Math.PI*r,p=Math.max(0,Math.min(100,n))/100;
+  return `<div class="ring" style="width:${size}px;height:${size}px" role="img" aria-label="Combined score ${n} of 100"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col(n)}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*p} ${c}"/></svg><b>${fmtN(n)}</b></div>`};
+const bar=(lbl,n,title)=>`<div class="mini" title="${title} ${n}"><i>${lbl}</i><div class="track"><div style="width:${n}%;background:${col(n)}"></div></div><span>${n}</span></div>`;
+const vb=v=>`<span class="badge v-${vkey(v||'')}">${esc(String(v||'n/a').replace('(growth agent likes it)','· growth likes').replace('(momentum agent likes it)','· momentum likes'))}</span>`;
+const stageTxt=s=>({1:'Stage 1 base',2:'Stage 2 uptrend',3:'Stage 3 top',4:'Stage 4 downtrend'})[s]||'Stage n/a';
+const stageB=s=>`<span class="badge ${s==2?'st2':s==4?'st4':''}">${stageTxt(s)}</span>`;
+const mk=m=>m==='IN'?'India':'US';
+const cur=s=>s.market==='IN'?'Rs ':'$';
+const fmtP=s=>s.close?cur(s)+Number(s.close).toLocaleString(s.market==='IN'?'en-IN':'en-US',{maximumFractionDigits:2}):'';
+let st={m:'all',f:'all',q:'',sort:'combined'};
+try{const o=JSON.parse(sessionStorage.getItem('wl')||'{}');if(['all','IN','US'].includes(o.m))st.m=o.m;if(typeof o.q==='string')st.q=o.q;if(['combined','A','B','name'].includes(o.sort))st.sort=o.sort;if(['all','Strong','Positive','Split','Neutral','low','s2'].includes(o.f))st.f=o.f}catch(e){}
+const save=()=>{try{sessionStorage.setItem('wl',JSON.stringify(st))}catch(e){}};
+const FILTERS=[['all','All'],['Strong','Strong'],['Positive','Positive'],['Split','Split'],['Neutral','Neutral'],['low','Weak or avoid'],['s2','Stage 2 charts']];
+const match=(s,f)=>f==='all'||(f==='low'?(s.view==='Weak'||s.view==='Avoid'):f==='s2'?String(s.stage)==='2':vkey(s.view)===f);
+function filtered(){
+  let r=S.filter(s=>(st.m==='all'||s.market===st.m)&&match(s,st.f));
+  if(st.q){const q=st.q.toLowerCase();r=r.filter(s=>s.sym.toLowerCase().includes(q)||s.name.toLowerCase().includes(q))}
+  const k=st.sort;r.sort((a,b)=>k==='name'?a.name.localeCompare(b.name):(b[k]-a[k])||a.name.localeCompare(b.name));
+  return r;
+}
+function setTab(t,title){document.title=(title?title+' · ':'')+'Watchlist Research';document.querySelectorAll('nav.tabs a').forEach(a=>{const on=a.dataset.t===t;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
+function list(){
+  setTab('list');
+  if(!S.length){app.innerHTML='<div class="empty">Couldn’t load the data. Try reloading the page.</div>';return}
+  const inS=S.filter(s=>st.m==='all'||s.market===st.m);
+  const cnt=f=>inS.filter(s=>match(s,f)).length;
+  const strong=S.filter(s=>s.view==='Strong'||s.view==='Positive').length;
+  app.innerHTML=`
+  <h1>Watchlist, scored two ways</h1>
+  <p class="lede">${S.length} stocks on my watchlist, mostly US with a few from India, each scored independently by a momentum trader agent (3 to 6 months) and a growth investor agent (6 months to 2 years), then checked by a reviewer. Tap any stock for the full reasoning.</p>
+  <div class="grid stats">
+    <div class="card stat"><b>${S.filter(s=>s.market==='IN').length}</b><span>India names</span></div>
+    <div class="card stat"><b>${S.filter(s=>s.market==='US').length}</b><span>US names</span></div>
+    <div class="card stat"><b>${strong}</b><span>Strong or positive</span></div>
+    <div class="card stat"><b>${S.filter(s=>String(s.stage)==='2').length}</b><span>In a Stage 2 uptrend</span></div>
+  </div>
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Market">${[['all','All'],['IN','India'],['US','US']].map(([k,l])=>`<button data-m="${k}" aria-pressed="${st.m===k}" class="${st.m===k?'on':''}">${l}</button>`).join('')}</div>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="q" placeholder="Search name or symbol" value="${esc(st.q)}" aria-label="Search"></label>
+    <select id="sort" aria-label="Sort">${[['combined','Combined score'],['A','Momentum score'],['B','Growth score'],['name','Name']].map(([k,l])=>`<option value="${k}" ${st.sort===k?'selected':''}>${l}</option>`).join('')}</select>
+  </div>
+  <div class="chips">${FILTERS.filter(([k])=>k==='all'||k===st.f||cnt(k)>0).map(([k,l])=>`<button class="chip ${st.f===k?'on':''}" aria-pressed="${st.f===k}" data-f="${k}">${l}<span class="n">${cnt(k)}</span></button>`).join('')}</div>
+  <div class="card list" id="rows"></div>
+  <div class="legend" style="margin-top:10px"><span>Bars:</span><b>M</b> momentum agent <b>G</b> growth agent · Ring is the average.</div>`;
+  rows();
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.m=b.dataset.m;save();list()});
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{st.f=b.dataset.f;save();list()});
+  $('#sort').onchange=e=>{st.sort=e.target.value;save();rows()};
+  $('#q').oninput=e=>{st.q=e.target.value;save();rows()};
+}
+function rows(){
+  const r=filtered();
+  $('#rows').innerHTML=r.length?r.map(s=>`<a class="row" href="#/s/${encodeURIComponent(s.sym)}">
+    ${ring(s.combined)}
+    <div style="min-width:0"><div class="nm">${esc(s.name)}</div>
+      <div class="sub"><span>${esc(s.sym)} · ${mk(s.market)}</span>${vb(s.view)}${stageB(s.stage)}</div></div>
+    <div class="bars">${bar('M',s.A,'Momentum')}${bar('G',s.B,'Growth')}</div></a>`).join(''):`<div class="empty">No stocks match. <button class="more" id="clr">Clear search and filters</button></div>`;
+  const c=$('#clr');if(c)c.onclick=()=>{st={m:'all',f:'all',q:'',sort:st.sort};save();list()};
+}
+function levels(o,labels){const k=Object.keys(o||{});if(!k.length)return'';return `<dl class="kv">${k.map(x=>`<dt>${labels[x]||x}</dt><dd>${esc(o[x])}</dd>`).join('')}</dl>`}
+const pts=(arr,cls,id)=>{if(!arr.length)return'';const k=3,more=arr.length-k;
+  return `<ul class="pts ${cls}">${arr.map((x,i)=>`<li ${i>=k?`hidden data-more="${id}"`:''}>${esc(x)}</li>`).join('')}</ul>${more>0?`<button class="more" data-show="${id}" aria-expanded="false">Show ${more} more</button>`:''}`};
+function agent(s,w){
+  const isA=w==='A';
+  return `<section class="card pad agent" aria-labelledby="h-${w}">
+    <div class="head"><div><h2 class="who" id="h-${w}" style="margin:0">${isA?'Momentum trader · 3–6 months':'Growth investor · 6 months–2 years'}</h2>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${s[w+'_view']?`<span class="badge">${esc(s[w+'_view'])}</span>`:''}${s[w+'_action']?`<span class="badge">${esc(s[w+'_action'])}</span>`:''}${s[w+'_conf']?`<span class="badge">${esc(s[w+'_conf'])} confidence</span>`:''}</div></div>
+      <div class="score" style="color:${col(s[w])}">${s[w]}<small>/100</small></div></div>
+    ${levels(s[w+'_levels'],isA?{entry:'Entry',stop:'Stop',target_3_6m:'Target 3–6m'}:{fair_value:'Fair value',expected_2y_return:'2-year return',double_in_3y:'Double in 3 years?'})}
+    ${s[w+'_reasons'].length?`<h3 class="lbl">Why</h3>${pts(s[w+'_reasons'],'',w+'r')}`:''}
+    ${s[w+'_risks'].length?`<h3 class="lbl">Risks</h3>${pts(s[w+'_risks'],'risk',w+'k')}`:''}
+  </section>`;
+}
+const band=n=>n>=58?'pos':n>=45?'mid':'neg';
+function summary(s){
+  const a=s.A,b=s.B,ba=band(a),bb=band(b);
+  let t;
+  if(ba==='pos'&&bb==='pos') t=`Both agents like it: momentum ${a}, growth ${b}.`;
+  else if(ba==='neg'&&bb==='neg') t=`Both agents are cautious: momentum ${a}, growth ${b}.`;
+  else if(ba===bb) t=`Neither agent is convinced yet: momentum ${a}, growth ${b}.`;
+  else if(a>b) t=`The chart is ahead of the business case: the momentum trader scores it ${a}, the growth investor ${b}.`;
+  else t=`The business is ahead of the chart: the growth investor scores it ${b}, the momentum trader ${a}.`;
+  if(s.split) t+=` That ${Math.abs(a-b)}-point gap makes it a split view, so read both cards.`;
+  return t;
+}
+function sectorLine(s){
+  const f=n=>{n=Number(n);return (n>0?'+':'')+n.toFixed(1)};
+  if(s.market==='US'){const m=s.sector.match(/^(?:Proxy )?([A-Z]{2,5})\b/),r=m&&D.sectors_us.find(x=>x.sym===m[1]);
+    if(r)return esc(`${r.sym} (${r.name}): Stage ${String(r.stage).replace(/\D/g,'')}, 13-week relative strength ${f(r.rs_13w_vs_bench)} vs ${r.bench||'SPY'}, ${r.state}.`)}
+  else{const r=D.sectors_in.find(x=>s.sector.startsWith(x.name.replace(/ \(.*$/,'')+':'));
+    if(r){const scRow=D.sectors_in.find(x=>/^Nifty Smallcap 250/.test(x.name));
+      return esc(`${r.name.replace(/ \(.*$/,'')}: ${r.stage}, 13-week relative strength ${f(r.rel_13w_vs_n500)} vs Nifty 500${scRow?` (${f(r.rel_13w_vs_n500-scRow.rel_13w_vs_n500)} vs Smallcap 250)`:''}, rank ${r.rank_13w} of ${D.sectors_in.filter(x=>x.rank_13w).length}, ${r.rotation_quadrant}.`)}}
+  return esc(s.sector);
+}
+function detail(sym){
+  setTab('list');
+  const r=filtered(), all=r.find(x=>x.sym===sym)?r:S.slice().sort((a,b)=>b.combined-a.combined);
+  const s=S.find(x=>x.sym===sym);
+  if(!s){app.innerHTML=`<div class="empty">That stock isn't on this list. <a href="#/">Back to the watchlist</a></div>`;return}
+  const i=all.findIndex(x=>x.sym===sym), prev=all[i-1], next=all[i+1];
+  setTab('list',s.name);
+  const m=[['Trend',stageTxt(s.stage)],['Weekly RSI',s.rsi_w||'–'],['Weekly ADX',s.adx_w||'–'],['Weekly MACD',s.macd||'–'],['Money flow (CMF)',s.cmf||'–'],['TradingView weekly',s.tv||'–'],['Support S1',s.s1?cur(s)+Number(s.s1).toFixed(2):'–'],['Resistance R1',s.r1?cur(s)+Number(s.r1).toFixed(2):'–']];
+  app.innerHTML=`
+  <div class="crumbs"><a href="#/">← Watchlist</a><div class="pn">${prev?`<a class="pill" href="#/s/${encodeURIComponent(prev.sym)}" aria-label="Previous: ${esc(prev.name)}">‹ ${esc(prev.sym)}</a>`:''}${next?`<a class="pill" href="#/s/${encodeURIComponent(next.sym)}" aria-label="Next: ${esc(next.name)}">${esc(next.sym)} ›</a>`:''}</div></div>
+  <div class="hero"><div><h1>${esc(s.name)}</h1>
+    <div class="meta"><b>${esc(s.sym)}</b><span>${mk(s.market)}</span>${s.close?`<span>${fmtP(s)}</span>`:''}${vb(s.view)}</div></div>
+    <div class="big">${ring(s.combined,84)}</div></div>
+  <div class="verdict"><p>${summary(s)} Combined score ${fmtN(s.combined)} of 100.</p>
+    <div class="glance">
+      ${s.A_levels.entry?`<div class="metric"><span>Momentum entry</span><b>${esc(s.A_levels.entry)}</b></div>`:''}
+      ${s.B_levels.fair_value?`<div class="metric"><span>Growth fair value</span><b>${esc(s.B_levels.fair_value)}</b></div>`:''}
+      ${(s.B_risks[0]||s.A_risks[0])?`<div class="metric"><span>Top risk</span><b>${esc(s.B_risks[0]||s.A_risks[0])}</b></div>`:''}
+    </div></div>
+  <div class="grid two" style="margin-top:12px">${agent(s,'A')}${agent(s,'B')}</div>
+  <h2>Chart now</h2>
+  <section class="card pad"><div class="grid metrics">${m.filter(([k,v])=>v!=='–'&&v!==''&&v!=null&&v!=='n/a').map(([k,v])=>`<div class="metric"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+    ${s.technical?`<p class="prose" style="margin:12px 0 0">${esc(s.technical.replace(/\s*\(not pulled\)/g,''))}</p>`:''}
+    <p class="muted" style="font-size:12.5px;margin:8px 0 0">Technical data: ${esc(s.tech_source||'n/a')}${(s.tv&&s.tv!=='n/a')?'':'. ADX, MACD, money flow, pivots and TradingView ratings were not available for this stock'}. <a href="#/method#glossary">What these terms mean</a></p></section>
+  ${s.sector?`<h2>Sector strength</h2><section class="card pad prose">${sectorLine(s)} <a href="#/sectors">See all sectors →</a></section>`:''}
+  ${(s.pulse&&(s.pulse.x||s.pulse.vp))?`<h2>What investors are saying</h2><section class="card pad prose">${s.pulse.x?`<p style="margin:0 0 6px"><b>On X:</b> ${esc(s.pulse.x)}</p>`:''}${s.pulse.vp?`<p style="margin:0"><b>On ValuePickr:</b> ${esc(s.pulse.vp)}</p>`:''}<p class="muted" style="font-size:12.5px;margin:8px 0 0">Summarised from public posts around 13 Dec 2026; not verified unless stated.</p></section>`:''}
+  ${s.review.length?`<h2>Reviewer's notes</h2><section class="card pad"><ul class="pts" style="margin:0">${s.review.map(x=>`<li class="prose">${esc(x)}</li>`).join('')}</ul></section>`:''}
+  ${s.sources.length?`<h2>Sources</h2><section class="card pad"><details ${s.sources.length<=4?'open':''}><summary>${s.sources.length} public source${s.sources.length>1?'s':''}</summary><ul class="src">${s.sources.map(u=>{let h=u;try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(h)}</a> <span class="muted">${esc(u.replace(/^https?:\/\/(www\.)?[^/]+/,'').slice(0,70))}</span></li>`}).join('')}</ul></details></section>`:''}
+  <p class="muted" style="font-size:12.5px;margin-top:16px">Scored ${esc(D.as_of)}. Prices: ${esc(D.prices_as_of)}.</p>
+  <div class="crumbs" style="margin-bottom:8px"><a href="#/">← All stocks</a><div class="pn">${next?`<a class="pill" href="#/s/${encodeURIComponent(next.sym)}">Next: ${esc(next.name)} ›</a>`:''}</div></div>`;
+}
+function stageCell(s){const n=String(s).replace(/\D/g,'');return `<span class="${n==='2'?'st2':n==='4'?'st4':''}">${n?'Stage '+n:'–'}</span>`}
+const pct=v=>{if(v===''||v==null)return'–';const n=Number(v);return `<span class="${n>0?'pos':n<0?'neg':''}">${n>0?'+':''}${n.toFixed(1)}%</span>`};
+function sectors(){
+  setTab('sectors','Sectors');
+  const scRow=D.sectors_in.find(r=>/^Nifty Smallcap 250/.test(r.name)),sc=scRow?Number(scRow.rel_13w_vs_n500):NaN;
+  const vsSc=r=>r.rel_13w_vs_smallcap!=null?r.rel_13w_vs_smallcap:(isFinite(sc)&&r.rel_13w_vs_n500!==''&&r.rel_13w_vs_n500!=null?(Number(r.rel_13w_vs_n500)-sc).toFixed(2):'');
+  const IN=D.sectors_in.slice().sort((a,b)=>(+a.rank_13w||99)-(+b.rank_13w||99));
+  const US=D.sectors_us.slice().sort((a,b)=>(+b.rs_13w_vs_bench||0)-(+a.rs_13w_vs_bench||0));
+  app.innerHTML=`<h1>Sector strength</h1>
+  <p class="lede">Where money is flowing, from weekly charts at the ${esc(D.sectors_as_of)}. Both agents check a stock's sector before liking it: a leader in a lagging sector rarely runs far.</p>
+  <div class="callout">Stage 2 is a rising trend above a rising 30-week average; Stage 4 is a falling one. Relative strength compares the last 13 weeks with a benchmark. Stock pages may quote a sector against a different benchmark (for India, often the Smallcap 250) or rank it within a smaller set of ETFs, so check which one a line names.</div>
+  <h2>India sector indices</h2>
+  <div class="card tablewrap"><table><thead><tr><th>Index</th><th>Stage</th><th class="num">13w vs Nifty 500</th><th class="num">13w vs Smallcap 250</th><th class="num hide-sm">13w return</th><th class="num hide-sm">vs 30w avg</th><th class="num hide-sm">Weekly RSI</th><th>Rotation</th></tr></thead>
+  <tbody>${IN.map(r=>`<tr><td class="first">${esc(r.name)}</td><td>${stageCell(r.stage)}</td><td class="num">${pct(r.rel_13w_vs_n500)}</td><td class="num">${pct(vsSc(r))}</td><td class="num hide-sm">${pct(r.ret_13w)}</td><td class="num hide-sm">${pct(r.pct_vs_ma30w)}</td><td class="num hide-sm">${esc(r.rsi14w)}</td><td>${esc(r.rotation_quadrant)}</td></tr>`).join('')}</tbody></table></div>
+  <h2>US sector and theme ETFs</h2>
+  <div class="card tablewrap"><table><thead><tr><th>ETF</th><th>Stage</th><th class="num">13w vs bench</th><th class="num hide-sm">13w return</th><th class="num hide-sm">vs 30w avg</th><th class="num hide-sm">Weekly RSI</th><th>State</th></tr></thead>
+  <tbody>${US.map(r=>`<tr><td class="first"><b>${esc(r.sym)}</b> <span class="muted">${esc(r.name)} · vs ${esc(r.bench||'SPY')}</span></td><td>${stageCell(r.stage)}</td><td class="num">${pct(r.rs_13w_vs_bench)}</td><td class="num hide-sm">${pct(r.ret_13w)}</td><td class="num hide-sm">${pct(r.px_vs_30w_pct)}</td><td class="num hide-sm">${esc(r.rsi14_weekly)}</td><td>${esc(r.state)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function method(){
+  setTab('method','Method');
+  const A=[['Trend and stage',20],['Relative strength',20],['Sector momentum',15],['Setup and entry risk',15],['Volume and accumulation',10],['Catalysts and earnings momentum',15],['Risk filters',5]];
+  const B=[['Growth and visibility',25],['Valuation vs growth',20],['Quality and economics',15],['Moat, market size, tailwind',15],['Management and governance',10],['Balance sheet and risk',10],['Sector cycle',5]];
+  const tbl=(r,p)=>`<table><tbody>${r.map(([k,v],i)=>`<tr><td style="white-space:normal"><span class="muted">${p}${i+1}</span> ${k}</td><td class="num" style="width:120px"><div class="mini"><div class="track"><div style="width:${v*4}%;background:var(--accent)"></div></div><span>${v}</span></div></td></tr>`).join('')}</tbody></table>`;
+  app.innerHTML=`<h1>How the scores work</h1>
+  <p class="lede">Two agents with different styles score every stock out of 100 without seeing each other's work. The shared goal is a stock that could plausibly double in about three years, roughly 26% a year, at medium risk.</p>
+  <div class="grid two">
+    <section class="card pad"><h3>Momentum trader · 3–6 months</h3><p class="muted" style="margin-top:0">Buys leaders in leading sectors on strength or a pullback to the 10-week average, with a planned 8–12% stop and at least 2-to-1 reward to risk. Uses weekly stage analysis plus TradingView ratings, MACD, ADX, pivots and money flow.</p>${tbl(A,'A')}</section>
+    <section class="card pad"><h3>Growth investor · 6 months–2 years</h3><p class="muted" style="margin-top:0">Looks for earnings compounding 20%+ with visibility, at a price that leaves room to double. Gives a fair-value range, an expected 2-year return and a yes or no on doubling in three years.</p>${tbl(B,'B')}</section>
+  </div>
+  <h2>Reading the result</h2>
+  <section class="card pad prose">
+    <p style="margin-top:0">The combined score is the plain average of the two. When the agents are 25 or more points apart the stock is marked <span class="badge v-Split">Split</span> and the page says which agent likes it.</p>
+    <div class="legend"><span class="badge v-Strong">Strong 70+</span><span class="badge v-Positive">Positive 58–69</span><span class="badge v-Neutral">Neutral 45–57</span><span class="badge v-Weak">Weak 35–44</span><span class="badge v-Avoid">Avoid under 35</span></div>
+    <p>An independent reviewer agent checks each agent's facts, arithmetic and use of the rubric. A score goes on this page only after the scoring agent and the reviewer agree. Where the reviewer changed a score, the change is already in the numbers shown.</p>
+    <p style="margin-bottom:0">Each key claim cites a source: company filings and results, screener and research sites, news, and public X and ValuePickr discussion. Where only a few sources could be read the confidence is marked Low.</p>
+  </section>
+  <h2 id="glossary">Glossary</h2><section class="card pad"><dl class="gl" style="margin:0"><dt>Stage 1 to 4</dt><dd>A chart cycle read from weekly prices and the 30-week average. 1: a flat base. 2: a rising trend above a rising average, the stage momentum traders buy. 3: a topping range. 4: a falling trend below a falling average.</dd><dt>10w / 30w</dt><dd>The 10-week and 30-week moving averages of the weekly closing price.</dd><dt>RS 13w / 26w</dt><dd>Relative strength: the stock’s return over 13 or 26 weeks minus its benchmark’s.</dd><dt>RSI (weekly)</dt><dd>A 0 to 100 gauge of recent up moves versus down moves. Above about 70 is stretched; below about 30 is oversold.</dd><dt>ADX</dt><dd>Trend strength regardless of direction. Above 25 is a real trend; below 20 is no trend.</dd><dt>MACD</dt><dd>The gap between a fast and a slow moving average. Above its signal line means momentum is improving.</dd><dt>CMF</dt><dd>Chaikin money flow over 20 days. Above +0.05 suggests buying pressure; below -0.05 suggests selling.</dd><dt>S1 / R1</dt><dd>Monthly pivot levels: S1 is the first support below the price, R1 the first resistance above it.</dd><dt>ATR</dt><dd>Average true range: the typical daily move as a percent of price, used to set a stop that normal noise will not hit.</dd><dt>TradingView rating</dt><dd>TradingView’s weekly summary of moving-average and oscillator signals, from Strong sell to Strong buy.</dd><dt>PAT, EBITDA, EPS</dt><dd>Profit after tax; earnings before interest, tax, depreciation and amortisation; earnings per share.</dd><dt>FY28E</dt><dd>An estimate for the financial year 2028 (India: April 2027 to March 2028).</dd><dt>A1 to A7, B1 to B7</dt><dd>The scoring factors in the tables above; agents sometimes cite them by code.</dd></dl></section>
+  <h2>Limits</h2>
+  <section class="card pad prose"><ul class="pts" style="margin:0">
+    <li>A snapshot from ${esc(D.as_of)}. Prices move daily; results and news change the picture.</li>
+    <li>Some US names use technicals computed from daily prices or from the 11 Dec close where TradingView data wasn't available; each stock says which.</li>
+    <li>Agent estimates (EPS, fair value, return ranges) are the agents' own and can be wrong.</li>
+    <li>Not investment advice.</li></ul></section>`;
+}
+let listY=0,lastRoute='';
+function route(){
+  const h=location.hash.replace(/^#/,'')||'/';
+  if(lastRoute==='/') listY=window.scrollY||0;
+  const wasDetail=lastRoute.startsWith('/s/');
+  if(h.startsWith('/s/')){let sym=h.slice(3);try{sym=decodeURIComponent(sym)}catch(e){}detail(sym)}
+  else if(h==='/sectors') sectors();
+  else if(h.startsWith('/method')) method();
+  else list();
+  app.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const id=b.dataset.show,open=b.getAttribute('aria-expanded')==='true',items=app.querySelectorAll(`[data-more="${id}"]`);
+    items.forEach(li=>li.hidden=open);b.setAttribute('aria-expanded',String(!open));b.textContent=open?`Show ${items.length} more`:'Show fewer'});
+  const anchor=h.includes('#')?document.getElementById(h.split('#')[1]):null;
+  if(anchor) anchor.scrollIntoView();
+  else window.scrollTo(0,(h==='/'&&wasDetail)?listY:0);
+  if(lastRoute) app.focus({preventScroll:true});
+  lastRoute=h;
+}
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
