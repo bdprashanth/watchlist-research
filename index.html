@@ -163,7 +163,7 @@ th:first-child{position:sticky;left:0;z-index:2}
 </div></header>
 <main class="wrap" id="app" tabindex="-1"><noscript><p>This page needs JavaScript to show the watchlist.</p></noscript></main>
 <div class="wrap"><footer>Personal research notes, shared for learning. Not investment advice, not a recommendation to buy or sell any security. Scores and levels are a snapshot and go stale quickly; check current prices, filings and news yourself. Third-party facts are summarised with links to their public sources.</footer></div>
-<script src="data.js?v=20261214c"></script>
+<script src="data.js?v=20261214d"></script>
 <script>
 (function(){
 const D=window.WL||{stocks:[]}, $=s=>document.querySelector(s), app=$('#app');
@@ -207,7 +207,7 @@ function list(){
   const strong=S.filter(s=>s.view==='Strong'||s.view==='Positive').length;
   app.innerHTML=`
   <h1>Watchlist, scored two ways</h1>
-  <p class="lede">${S.length} stocks on my watchlist, mostly US with a few from India, each scored independently by a momentum trader agent (3 to 6 months) and a growth investor agent (6 months to 2 years), then checked by a reviewer. Tap any stock for the full reasoning.</p>
+  <p class="lede">${S.length} India and US stocks I follow, each scored independently by a momentum trader agent (3 to 6 months) and a growth investor agent (6 months to 2 years), then checked by a reviewer. Tap any stock for the full reasoning.</p>
   <div class="grid stats">
     <div class="card stat"><b>${S.filter(s=>s.market==='IN').length}</b><span>India names</span></div>
     <div class="card stat"><b>${S.filter(s=>s.market==='US').length}</b><span>US names</span></div>
@@ -295,7 +295,7 @@ function detail(sym){
   <h2>Chart now</h2>
   <section class="card pad"><div class="grid metrics">${m.filter(([k,v])=>v!=='–'&&v!==''&&v!=null&&v!=='n/a').map(([k,v])=>`<div class="metric"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
     ${s.technical?`<p class="prose" style="margin:12px 0 0">${esc(s.technical.replace(/\s*\(not pulled\)/g,''))}</p>`:''}
-    <p class="muted" style="font-size:12.5px;margin:8px 0 0">Technical data: ${esc(s.tech_source||'n/a')}${(s.tv&&s.tv!=='n/a')?'':'. ADX, MACD, money flow, pivots and TradingView ratings were not available for this stock'}. <a href="#/method#glossary">What these terms mean</a></p></section>
+    <p class="muted" style="font-size:12.5px;margin:8px 0 0">Technical data: ${esc(s.tech_source||'n/a')}${(s.tv&&s.tv!=='n/a')?'':'. A TradingView rating was not available for this stock'}. <a href="#/method#glossary">What these terms mean</a></p></section>
   ${s.sector?`<h2>Sector strength</h2><section class="card pad prose">${sectorLine(s)} <a href="#/sectors">See all sectors →</a></section>`:''}
   ${(s.pulse&&(s.pulse.x||s.pulse.vp))?`<h2>What investors are saying</h2><section class="card pad prose">${s.pulse.x?`<p style="margin:0 0 6px"><b>On X:</b> ${esc(s.pulse.x)}</p>`:''}${s.pulse.vp?`<p style="margin:0"><b>On ValuePickr:</b> ${esc(s.pulse.vp)}</p>`:''}<p class="muted" style="font-size:12.5px;margin:8px 0 0">Summarised from public posts around 13 Dec 2026; not verified unless stated.</p></section>`:''}
   ${s.review.length?`<h2>Reviewer's notes</h2><section class="card pad"><ul class="pts" style="margin:0">${s.review.map(x=>`<li class="prose">${esc(x)}</li>`).join('')}</ul></section>`:''}
@@ -343,7 +343,7 @@ function method(){
   <h2>Limits</h2>
   <section class="card pad prose"><ul class="pts" style="margin:0">
     <li>A snapshot from ${esc(D.as_of)}. Prices move daily; results and news change the picture.</li>
-    <li>Some US names use technicals computed from daily prices or from the 11 Dec close where TradingView data wasn't available; each stock says which.</li>
+    <li>Some names have no TradingView rating or have chart measures computed from daily prices, so a few chart figures may be missing.</li>
     <li>Agent estimates (EPS, fair value, return ranges) are the agents' own and can be wrong.</li>
     <li>Not investment advice.</li></ul></section>`;
 }
